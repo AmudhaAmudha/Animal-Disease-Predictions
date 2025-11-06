@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card centered animated-card">
+  <h2>Create account</h2>
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="form">
+    <label>Full name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="btn-primary" type="submit">Sign up</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="dashboard-grid">
+  <section class="panel animated-panel">
+    <h3>Quick Predict</h3>
+    <form id="predictForm">
+      <div class="row">
+        <label>Temperature (°C)<input type="number" step="0.1" name="temperature" value="39.0"></label>
+        <label>Respiratory rate<input type="number" name="respiratory_rate" value="30"></label>
+        <label>Appetite loss<select name="appetite_loss"><option value="0">No</option><option value="1">Yes</option></select></label>
+      </div>
+      <button class="btn-primary" type="submit">Predict</button>
+    </form>
+    <div id="predictResult" class="result-card"></div>
+  </section>
+
+  <section class="panel animated-panel">
+    <h3>Risk Overview</h3>
+    <canvas id="riskChart" width="400" height="200"></canvas>
+  </section>
+
+  <section class="panel wide animated-panel">
+    <h3>Recent Activity</h3>
+    <div id="activityList">No activity yet — make a prediction!</div>
+  </section>
+</div>
+{% endblock %}
